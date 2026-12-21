@@ -1,0 +1,7 @@
+{
+    admin off
+}
+
+{$PUBLIC_APP_URL} {
+    reverse_proxy 127.0.0.1:3000
+}
