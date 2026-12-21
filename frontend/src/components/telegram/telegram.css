@@ -1,0 +1,141 @@
+/* Telegram uses the product's light surfaces, independently of the host theme. */
+html[data-telegram="true"] {
+  color-scheme: light;
+  background: #0f5132;
+}
+html[data-telegram="true"] body {
+  padding: var(--relodoc-tg-top, 0px) var(--relodoc-tg-right, 0px)
+    var(--relodoc-tg-bottom, 0px) var(--relodoc-tg-left, 0px);
+  min-height: 100svh;
+  background: linear-gradient(145deg, #0b3d2c 0%, #0f5132 55%, #17664d 100%);
+  color: #172e2b;
+}
+html[data-telegram="true"] .telegram-tools {
+  min-height: 60px;
+  padding: 12px clamp(16px, 3vw, 36px);
+  gap: 12px;
+  background: #0f5132;
+  color: #ffffff;
+  border-bottom: 1px solid #ffffff24;
+}
+html[data-telegram="true"] .telegram-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+html[data-telegram="true"] .telegram-tools > div {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+html[data-telegram="true"] .telegram-tools button {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid #ffffff45;
+  border-radius: 12px;
+  background: #ffffff12;
+  color: #ffffff;
+  font-weight: 600;
+}
+html[data-telegram="true"] .telegram-tools button:hover {
+  background: #ffffff24;
+}
+html[data-telegram="true"] .card,
+html[data-telegram="true"] .bg-white,
+html[data-telegram="true"] .bg-slate-50 {
+  background-color: #ffffff;
+  color: #172e2b;
+}
+html[data-telegram="true"] .card {
+  border-color: #dce8e2;
+  box-shadow: 0 8px 28px #052e1610;
+}
+html[data-telegram="true"] input,
+html[data-telegram="true"] select,
+html[data-telegram="true"] textarea {
+  background: #ffffff;
+  color: #172e2b;
+  border-color: #b9cbc3;
+  caret-color: #125c52;
+  color-scheme: light;
+}
+html[data-telegram="true"] input::placeholder,
+html[data-telegram="true"] textarea::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+html[data-telegram="true"] #main-content {
+  margin: 20px;
+  max-width: none;
+  border: 1px solid #dce8e2;
+  border-radius: 24px;
+  background: #f7faf6;
+  color: #172e2b;
+}
+html[data-telegram="true"] .button-primary {
+  background: #125c52;
+  color: #ffffff;
+}
+html[data-telegram="true"] .button-primary:hover {
+  background: #064e3b;
+}
+html[data-telegram="true"] .button-secondary {
+  background: #ffffff;
+  color: #334155;
+}
+html[data-telegram="true"] .button-secondary:hover {
+  background: #eff8f5;
+}
+html[data-telegram="true"] .sticky {
+  top: var(--relodoc-tg-top, 0px);
+}
+html[data-telegram-page="auth"] main {
+  min-height: calc(100svh - 120px);
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+html[data-telegram-page="auth"] main > section:first-child {
+  color: #ffffff;
+}
+html[data-telegram-page="auth"] main > section:first-child > p {
+  color: #d5e9e1;
+}
+html[data-telegram-page="auth"] main > .card {
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 24px;
+  box-shadow: 0 24px 64px #052e1638;
+}
+html[data-telegram-page="entry"] main {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  border: 1px solid #dce8e2;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #172e2b;
+}
+@media (max-width: 767px) {
+  html[data-telegram="true"] .telegram-tools {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  html[data-telegram="true"] #main-content {
+    margin: 12px;
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  html[data-telegram-page="auth"] main {
+    gap: 28px;
+    padding: 28px 20px;
+  }
+  html[data-telegram-page="auth"] main h1 {
+    margin-top: 24px;
+    font-size: clamp(30px, 8.5vw, 40px);
+  }
+  html[data-telegram-page="entry"] main {
+    margin: 16px;
+    padding: 24px;
+    min-height: auto;
+  }
+}

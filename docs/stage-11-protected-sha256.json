@@ -1,0 +1,354 @@
+[
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/AdminBootstrap.java",
+    "sha256": "7dfad6a1e49dc45834cc82337ede0c35f6f7260eb739ae834b91c3edc8ab7235"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/AuthController.java",
+    "sha256": "74fb8172d1d4cc82685a076a8ae29b4e01211c1fced6f8dadeb44831b063a625"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/AuthService.java",
+    "sha256": "9d7eaa4199f0575a4492e3c46236680c94619a70afe915cfe8c34fb8e27bb406"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/BootstrapAdminProperties.java",
+    "sha256": "098aeed762f5795cfeaaef2bb6f9f01f74cfa647073e9c4440b65a57a7c0c858"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/DemoAccess.java",
+    "sha256": "c22039c1a8e0e94ad1cbdd3aa16e4c2c1398146a9a3a6f9ca069abc68371ed1c"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/DemoCleanup.java",
+    "sha256": "18be161fa4647617ac28755a7dc178cd99444fa2aba0ed10dffdb3fab561029a"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/DemoController.java",
+    "sha256": "ef6329b42056921515fd0c37e5b9efab0f79b2e027c21923d9a175df10a191dc"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/DemoPdf.java",
+    "sha256": "38ba77d6625b2d630264001efb2df4d944ea0ca33565c3a6116d6da505425b6c"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/RefreshToken.java",
+    "sha256": "2a80ac7a694cb9379f9789c0dd64d535d1ac27d793993889ca5fdb7c69474faf"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/RefreshTokenRepository.java",
+    "sha256": "6590bcc032dea74da477d87edc61cecfaa6fbb3e199d37cab64f5d8151e07e57"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/RefreshTokenService.java",
+    "sha256": "0af8007a4695945532b00f8ce35bdfbf9978bccd6b0e3cffba2bd951d1eae496"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/dto/CurrentUserResponse.java",
+    "sha256": "0808344696dae94148c8b9d9ecbbf3bce2fc6543cb96108edb351bdab848f57b"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/dto/LoginRequest.java",
+    "sha256": "fe019c6a5243fa7374ddf8b0e3baad98034b6cfb4022c48b00a1f65f6773cce0"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/dto/RefreshRequest.java",
+    "sha256": "03f1e59a2fce11a83b2ed8d8f7d7694934d722ac03621216313f74a0ebabc9af"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/dto/RegisterRequest.java",
+    "sha256": "99e35de25678e28b75e861ac3b79ebb2120417f6fe3085f1187d485fe8ed0624"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/auth/dto/TokenResponse.java",
+    "sha256": "939bf05dc400a2e784518bd5b53f09ec2fa10dfd3dd167afa18cda750cb61b70"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/security/CorsProperties.java",
+    "sha256": "fea9c2d9b676a1c4de7d73d3a4de061fd21f0d88e8f3a017c302fc0ff3d352d6"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/security/CurrentUser.java",
+    "sha256": "bf0b3a367876dd7bc7f237925b6d915591b10b770cc5d1fd8089224e0e9bf862"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/security/JwtAuthenticationFilter.java",
+    "sha256": "82ea012c66e5616df6336fa766d6decac1a20c0139f4ae806a436ceafd4ca40c"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/security/JwtProperties.java",
+    "sha256": "5b6fc293c4290a73cef3bd4f69d41dfd8c6f561fb7d373e34917b086a3235d04"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/security/JwtService.java",
+    "sha256": "80657c9c8691efea92fd6b569c78bb592715ce973ef03d8e4dea9155ee115061"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/security/RelodocPrincipal.java",
+    "sha256": "961b668f05bd05ede181531129c67aaaa14dc39dfd887d39901b37a4b81fc6fa"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/security/RestAccessDeniedHandler.java",
+    "sha256": "decaa51563b274aa9a097c0bee9ec2c98f20fe2460b6bd6f10dbd2215d6f0c54"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/security/RestAuthenticationEntryPoint.java",
+    "sha256": "435be64c43b9b9148cc8947a4da704e224deeb56ebed17d57039005f5e05d238"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/security/SecurityConfig.java",
+    "sha256": "1ae3ea6e6ac3b62b4cc203a580b2fcad7f21c5e20afaf46ac58f51cfce730721"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/storage/FileValidationService.java",
+    "sha256": "ddcda63c2a9daeab1b4f2e1ccdd24aa97711c6be2d887e4de8f0de1214c97014"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/storage/LocalStorageService.java",
+    "sha256": "fcb1831e73804cc5d9e2299f9b4864dd074cd59889c375bd1a9b1ac0d57e16d8"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/storage/StorageCleanupJob.java",
+    "sha256": "93e71de0c5dcb76805ab720dcbf2ecfbc2998bdcb8446a6a352348a36b439d78"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/storage/StorageDeletionService.java",
+    "sha256": "89c140e7f5d36ad4a859777317fb661482e90e6002004ed3ec706412a4734d01"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/storage/StorageDeletionTask.java",
+    "sha256": "e695927086c5e26bd054555fdff3c743dade3d3bd2a112c1049baffb67bbd8f1"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/storage/StorageDeletionTaskRepository.java",
+    "sha256": "73344fe1f2781fa082b0853a45257e35f95f4c0f1597453991e7da8d75c39825"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/storage/StorageProperties.java",
+    "sha256": "d5add8125aa1d43f3871b1f88e0784be47f8cfd2cac34389f662eac03fe15810"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/storage/StorageReconciliationJob.java",
+    "sha256": "b9163b15905d83deee8c5a999dabc66aa15f096587df67a0be7f1624cf9975ba"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/storage/StorageService.java",
+    "sha256": "d9f8a6e05f7213b952a3b8855b73d90658ff2b2c1332c75dbbdec0691617dba0"
+  },
+  {
+    "path": "backend/src/main/java/com/relodoc/storage/StoredFile.java",
+    "sha256": "864de099824543cac6f7ff5cb0371b04ed36edbf23d037ce5d12c20a64a580ec"
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V1__create_relodoc_schema.sql",
+    "sha256": "36974518923cd31490957446326f75ced0d06b341402dee7098815ece345e1fe"
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V2__seed_demo_templates.sql",
+    "sha256": "dc4d99266dddafc62997c9fc62c48f8255318f05889f643c6691f55422443f07"
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V3__add_document_status_notifications.sql",
+    "sha256": "24f515a7036d9e6437052c7252135c90be90e50da7caea53099deca5cbec5c70"
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V4__knowledge_routes_and_demo.sql",
+    "sha256": "08c5ff5019ddbda5ffc25374bb247f0cc766ac8ae85257ea3dfc2fd1f5a83ccf"
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V5__smart_intake_and_localization.sql",
+    "sha256": "62b008b0701c2c03e5072b902ddc93d6d7c88f2780c686fc6e82f77919a402dd"
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V6__document_versions_and_issue_dates.sql",
+    "sha256": "aea3e528af893c18b1badca49d2e4c79c642319cce92185df9c60d4606021b66"
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V7__family_legalization_sharing_and_timeline.sql",
+    "sha256": "889a8243f03ec8b2844ae0e10e03379b7ddd99bacd03439e10324551a6b02263"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/auth/AuthControllerIT.java",
+    "sha256": "b7f7f9204ebdcca28cd19ead5843cfb3049988da103a48be4e2159a52dba37ed"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/auth/AuthServiceTest.java",
+    "sha256": "662d198dcb6ec19f02a1f0a90012863defc2ad8f1bd399ec45e3f4c54b5c7c76"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/auth/DemoControllerIT.java",
+    "sha256": "bd80010147a0593844eb03369a6bdd5f518f0feeb9e74854fb7891442e0bd1d3"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/auth/RefreshTokenRotationIT.java",
+    "sha256": "23dc750e75cb35b9cb562b5330679a0aeee392ef5ae6b28179ff61283ff69984"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/cases/CaseExportsAndVersionsIT.java",
+    "sha256": "e7bea67a2d0d76e9a18f99e9457101b1eb499aac637aa24fef886f54e20fe5cf"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/cases/CasePlannerTest.java",
+    "sha256": "a89bfadfd70073b9f13baac3d3c67fdc10172bdcf553d4c9ec14b1b3ceaa7d0e"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/cases/FreshnessTest.java",
+    "sha256": "114e65f56d278fc76f6a9b4a1f1d4bef5de266aa06a8d8860bea4b6711ca5525"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/cases/RelocationCaseControllerIT.java",
+    "sha256": "ebbffa341e66bd0c369ad15a21b0d427a1b9da2af0fde3f45ec8595c87411201"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/cases/RelocationCaseServiceTest.java",
+    "sha256": "0174c5b29a88f2c33e366f6ad827957e590bd28a26a7e7c199bb5dfddce73316"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/cases/SmartIntakeControllerIT.java",
+    "sha256": "20a1b47bae71dd5865d314b58a108da0461721c46ac957ec4fdd644392b55472"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/dashboard/DashboardServiceTest.java",
+    "sha256": "7ac0bdfe19548f3bdb1e530b79fc3884ebcf4b627027fe66c380f799835c4d8b"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/document/DocumentControllerIT.java",
+    "sha256": "1f127214d6a8ba798f202d5e658abf90babaa46e771a111d77254c87a7595b62"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/document/DocumentServiceTest.java",
+    "sha256": "9a9e69da4d6296f0d157fcee78539bcd6ded3cdbc91bcd08ec52f6655b3bede3"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/document/DocumentVersionsTest.java",
+    "sha256": "34771f9ff38c251cf904722b7337975e2d3248bdb7b63706010e5c5d908239b2"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/notification/NotificationServiceTest.java",
+    "sha256": "64ac87c1eb887de4e6598cc10de9976f65d1b4791d1c7418f9ca493a83aec779"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/security/AccessControlIT.java",
+    "sha256": "fb7fdf1b12f25f454de7cdab824ec7d5f67e907dcacb40679f876572e2bc5b6e"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/storage/FileValidationServiceTest.java",
+    "sha256": "dcf0bffc72560205596b9d3f7370bb48178f185110f9abff0765d113358b3098"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/storage/LocalStorageServiceTest.java",
+    "sha256": "27868e65089d2bc8d1249a121a5db79e96b1e413144d30a95be20eeb7c169f3f"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/storage/StorageCleanupJobTest.java",
+    "sha256": "1ddc107a17faa65dff0580ca650bf9bb562c3cdf131dc174d93f3bc69926f766"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/support/IntegrationTestSupport.java",
+    "sha256": "6e3a9024faf0329ceef116df416f13e1e88eb281cb0bf026d0897823627feef6"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/template/RequirementKnowledgeTest.java",
+    "sha256": "aa9a3edb225c350c0b6dbb4c50a39e1f1ccbe53ea8f4e89eed8067fe09b37024"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/template/TemplateControllerIT.java",
+    "sha256": "6b6b14ea565b25a67209eea230d971c80d7f05e0defec5bc81d669535dfb2cbc"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/template/TemplateServiceTest.java",
+    "sha256": "0279c393b255f9ee3605e222ec232e504e81f3d2a0f771da403ea114b05b14ea"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/workspace/CaseTimelineTest.java",
+    "sha256": "0773d0accbe5e4967febd8f5aae3673de88ecd3022f9f72147446bb7bf0ab6a1"
+  },
+  {
+    "path": "backend/src/test/java/com/relodoc/workspace/CaseWorkspaceIT.java",
+    "sha256": "00255d622e6e60a62626ce0cce8b1db60cd9ba5ca32685af04d86a478420bb0d"
+  },
+  {
+    "path": "backend/src/test/resources/application-test.yml",
+    "sha256": "49c4df31d1b040e96bc23f87fd9e2465fe5125c8ed3c30f9110578712fa69e53"
+  },
+  {
+    "path": "frontend/src/app/api/auth/demo/route.ts",
+    "sha256": "a5024d377f20b33b03209aa475ac7160a4a31b8be1ac3b38ce0aa00856d61fe6"
+  },
+  {
+    "path": "frontend/src/app/api/auth/login/route.ts",
+    "sha256": "d2b5dc6dc45f7f529ecc4a67e0419428a74fd65b46c53d102ab793a118e5fb92"
+  },
+  {
+    "path": "frontend/src/app/api/auth/logout/route.ts",
+    "sha256": "29c5f67994b3d8ffe69fffe01b75fbc91d47724da6bc38f01773e2d975b67de1"
+  },
+  {
+    "path": "frontend/src/app/api/auth/refresh/route.ts",
+    "sha256": "f13ffefd1cf3bdebffd51cf761bb5839456aae8ea40a1e0068302febde79fc7a"
+  },
+  {
+    "path": "frontend/src/app/api/auth/register/route.ts",
+    "sha256": "95eee153d5a25a79e4cd0bff10831886ed75a2cbffcb8c8488b9dcf45dc2cf73"
+  },
+  {
+    "path": "frontend/src/app/api/auth/session/route.ts",
+    "sha256": "d9aac5137ef8da6483a6a949963eae851bc0f3e19bac876f69d46db181f15ab8"
+  },
+  {
+    "path": "frontend/src/app/api/backend/[...path]/route.ts",
+    "sha256": "e4d96bbde72e05df0429fba01c31ff9f4d930d81c6aeb1e0486c40a3df280976"
+  },
+  {
+    "path": "frontend/src/app/api/health/route.ts",
+    "sha256": "701e57c54728ed593e933e145c83984d15e251eb7483fbd32abba1da58b16dc5"
+  },
+  {
+    "path": "frontend/src/app/api/shared/[token]/[[...path]]/route.ts",
+    "sha256": "995762313e531da1d124d4cc860e40431b65cf245b0a2e02ee51eedc6f656b6e"
+  },
+  {
+    "path": "frontend/src/components/auth/AuthForm.tsx",
+    "sha256": "38b1841bf1a9416ce8d73fda5cb1723a9cc351738025e01a3418d74882171c4b"
+  },
+  {
+    "path": "frontend/src/components/auth/AuthProvider.tsx",
+    "sha256": "938c87870aee0572a5b7af43e8818baeeb7f0b15ed4640d14754bd48ca81b234"
+  },
+  {
+    "path": "frontend/src/lib/api/api-error.ts",
+    "sha256": "4e219e6b81f7feaa904f3f5b2524cd9c264801d4f324216366c1f83e3649cfce"
+  },
+  {
+    "path": "frontend/src/lib/api/http-client.ts",
+    "sha256": "e5dbb1b0c94e707f6bc139d4ffe5feb30cbedd84a82b9019c5063bb1618e0ede"
+  },
+  {
+    "path": "frontend/src/lib/api/query-keys.ts",
+    "sha256": "30b262de8b8e9fa006353037f398955248d08e0b99f6c1b54a70d8baef8418ea"
+  },
+  {
+    "path": "frontend/src/lib/server/backend-client.ts",
+    "sha256": "9a1d26c0a184cb0e12c5089088c06c4c316370bb18faf421ce1fe66509449334"
+  },
+  {
+    "path": "frontend/src/lib/server/cookies.ts",
+    "sha256": "92837f5ae6951669bb423ff252e79be3ac0f96bf2150c1d0962c3ea26e089761"
+  },
+  {
+    "path": "frontend/src/lib/server/csrf.ts",
+    "sha256": "bc78f2962621805d8bfdbb91e3c04df6655f2024d8378a398c7ed3c0ede2d951"
+  },
+  {
+    "path": "frontend/src/lib/server/env.ts",
+    "sha256": "f1f051c1a10477d648e427e2b94a6e089c9510dbe170229373d9fcf2cf4d8fa8"
+  },
+  {
+    "path": "frontend/src/lib/server/session.ts",
+    "sha256": "519272625a65a4f18314db3f665f58ea4b22f446bf877722e2314c90b6cc4902"
+  },
+  {
+    "path": "frontend/src/proxy.ts",
+    "sha256": "3ad9c82e2af86f18ce685d8ada3849a79965e93ce2dbbb447d8f87e9040df1de"
+  }
+]

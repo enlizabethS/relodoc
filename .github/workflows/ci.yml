@@ -1,0 +1,175 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  infrastructure:
+    name: Validate infrastructure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      backend: ${{ steps.modules.outputs.backend }}
+      frontend: ${{ steps.modules.outputs.frontend }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Validate scripts
+        run: |
+          node --check scripts/init-env.mjs
+          bash -n docker/postgres/01-init-roles.sh
+
+      - name: Generate ephemeral configuration
+        run: node scripts/init-env.mjs
+
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+
+      - name: Detect implemented applications
+        id: modules
+        run: |
+          backend=false
+          frontend=false
+          if [[ -f backend/pom.xml ]]; then
+            backend=true
+          fi
+          if [[ -f frontend/package.json ]]; then
+            test -s frontend/package-lock.json
+            frontend=true
+          fi
+          printf 'backend=%s\nfrontend=%s\n' "$backend" "$frontend" >> "$GITHUB_OUTPUT"
+
+  backend:
+    name: Backend tests and build
+    needs: infrastructure
+    if: needs.infrastructure.outputs.backend == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      SPRING_PROFILES_ACTIVE: test
+      MAVEN_OPTS: -Xmx1024m
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Run unit tests, integration tests and package
+        run: mvn --batch-mode --no-transfer-progress verify
+
+      - name: Upload test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backend-test-reports
+          path: |
+            backend/target/surefire-reports/
+            backend/target/failsafe-reports/
+            backend/target/site/jacoco/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  frontend:
+    name: Frontend lint, types and build
+    needs: infrastructure
+    if: needs.infrastructure.outputs.frontend == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      BACKEND_INTERNAL_URL: http://localhost:8080
+      APP_BASE_URL: http://localhost:3000
+      AUTH_COOKIE_SECURE: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check bilingual UI coverage
+        run: npm run test:i18n
+
+      - name: Test financial calculations
+        run: npm run test:finance
+
+      - name: Check TypeScript
+        run: npm run typecheck
+
+      - name: Build production bundle
+        run: npm run build
+
+  smoke:
+    name: Docker stack smoke check
+    needs: [infrastructure, backend, frontend]
+    if: needs.infrastructure.outputs.backend == 'true' && needs.infrastructure.outputs.frontend == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Generate isolated configuration
+        run: node scripts/init-env.mjs
+
+      - name: Build stack and wait for readiness
+        run: docker compose up --build --detach --wait --wait-timeout 240
+
+      - name: Check HTTP readiness endpoints
+        run: |
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8080/actuator/health/readiness
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:3000/api/health
+
+      - name: Print service logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail 150
+
+      - name: Remove isolated containers and volumes
+        if: always()
+        run: docker compose down --volumes --remove-orphans

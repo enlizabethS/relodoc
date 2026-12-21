@@ -1,0 +1,173 @@
+name: ${COMPOSE_PROJECT_NAME:-relodoc}
+
+x-logging: &default-logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  postgres:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-relodoc}
+      POSTGRES_USER: ${POSTGRES_USER:-relodoc_bootstrap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run node scripts/init-env.mjs first}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      PGDATA: /var/lib/postgresql/data/pgdata
+      DB_MIGRATION_USER: ${DB_MIGRATION_USER:-relodoc_migrator}
+      DB_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD:?Run node scripts/init-env.mjs first}
+      DB_APP_USER: ${DB_APP_USER:-relodoc_app}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?Run node scripts/init-env.mjs first}
+      TZ: UTC
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/01-init-roles.sh:/docker-entrypoint-initdb.d/01-init-roles.sh:ro
+    networks:
+      - database
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    shm_size: 128mb
+    mem_limit: 512m
+    stop_grace_period: 30s
+    logging: *default-logging
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: relodoc-backend:local
+    restart: unless-stopped
+    init: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-}
+      DEMO_ENABLED: ${DEMO_ENABLED:-true}
+      SPRING_PROFILES_ACTIVE: docker
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-gpt-5.4-mini}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-relodoc}
+      SPRING_DATASOURCE_USERNAME: ${DB_APP_USER:-relodoc_app}
+      SPRING_DATASOURCE_PASSWORD: ${DB_APP_PASSWORD:?Run node scripts/init-env.mjs first}
+      SPRING_FLYWAY_USER: ${DB_MIGRATION_USER:-relodoc_migrator}
+      SPRING_FLYWAY_PASSWORD: ${DB_MIGRATION_PASSWORD:?Run node scripts/init-env.mjs first}
+      APP_JWT_SECRET_BASE64: ${JWT_SECRET_BASE64:?Run node scripts/init-env.mjs first}
+      APP_JWT_ISSUER: ${JWT_ISSUER:-relodoc}
+      APP_JWT_ACCESS_TOKEN_TTL: ${JWT_ACCESS_TOKEN_TTL:-PT15M}
+      APP_JWT_REFRESH_TOKEN_TTL: ${JWT_REFRESH_TOKEN_TTL:-P7D}
+      APP_SECURITY_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+      APP_SECURITY_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-${APP_BASE_URL:-http://localhost:3000}}
+      APP_STORAGE_ROOT: /app/storage
+      APP_STORAGE_MAX_FILE_SIZE: "10485760"
+      SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE: 10MB
+      SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE: 12MB
+      APP_BOOTSTRAP_ADMIN_ENABLED: ${BOOTSTRAP_ADMIN_ENABLED:-false}
+      APP_BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+      APP_BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      SPRINGDOC_API_DOCS_ENABLED: ${OPENAPI_ENABLED:-true}
+      SPRINGDOC_SWAGGER_UI_ENABLED: ${OPENAPI_ENABLED:-true}
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70.0 -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp
+      TZ: UTC
+    ports:
+      - "${BACKEND_BIND_ADDRESS:-127.0.0.1}:${BACKEND_PORT:-8080}:8080"
+    volumes:
+      - document_storage:/app/storage
+    tmpfs:
+      - /tmp:size=134217728,mode=1777
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - application
+      - database
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - --fail
+        - --silent
+        - --show-error
+        - --max-time
+        - "3"
+        - http://127.0.0.1:8080/actuator/health/readiness
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    mem_limit: 768m
+    stop_grace_period: 30s
+    logging: *default-logging
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: relodoc-frontend:local
+    restart: unless-stopped
+    init: true
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-}
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-lizastepura43@gmail.com}
+      NEXT_PUBLIC_CONTACT_GITHUB: ${NEXT_PUBLIC_CONTACT_GITHUB:-https://github.com/enlizabethS}
+      NEXT_PUBLIC_CONTACT_LINKEDIN: ${NEXT_PUBLIC_CONTACT_LINKEDIN:-https://www.linkedin.com/in/elisabethit/}
+      NEXT_PUBLIC_CONTACT_TELEGRAM: ${NEXT_PUBLIC_CONTACT_TELEGRAM:-}
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      BACKEND_INTERNAL_URL: http://backend:8080
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+      TZ: UTC
+    ports:
+      - "${FRONTEND_BIND_ADDRESS:-127.0.0.1}:${FRONTEND_PORT:-3000}:3000"
+    tmpfs:
+      - /tmp:size=67108864,mode=1777
+      - /app/.next/cache:size=67108864,uid=1000,gid=1000,mode=0700
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - application
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health', { signal: AbortSignal.timeout(3000) }).then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    mem_limit: 512m
+    stop_grace_period: 20s
+    logging: *default-logging
+
+volumes:
+  postgres_data:
+  document_storage:
+
+networks:
+  application:
+    driver: bridge
+  database:
+    driver: bridge
+    internal: true

@@ -1,0 +1,13 @@
+app:
+  jwt:
+    secret-base64: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+  bootstrap-admin:
+    enabled: false
+  scheduling:
+    enabled: false
+  security:
+    allowed-origins: http://localhost:3000
+    cookie-secure: false
+logging:
+  level:
+    root: WARN

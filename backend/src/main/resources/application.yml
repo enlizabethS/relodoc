@@ -1,0 +1,103 @@
+spring:
+  application:
+    name: relodoc
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/relodoc}
+    username: ${DB_APP_USER:relodoc_app}
+    password: ${DB_APP_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+  flyway:
+    enabled: true
+    user: ${DB_MIGRATION_USER:relodoc_migrator}
+    password: ${DB_MIGRATION_PASSWORD:}
+    clean-disabled: true
+    validate-on-migrate: true
+    placeholders:
+      application_role: ${spring.datasource.username}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        default_batch_fetch_size: 32
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  mvc:
+    problemdetails:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+server:
+  port: 8080
+  shutdown: graceful
+  forward-headers-strategy: none
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+  tomcat:
+    max-http-form-post-size: 12MB
+    max-swallow-size: 12MB
+    connection-timeout: 20s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+springdoc:
+  api-docs:
+    enabled: ${OPENAPI_ENABLED:true}
+  swagger-ui:
+    enabled: ${OPENAPI_ENABLED:true}
+    persist-authorization: false
+    csrf:
+      enabled: true
+      cookie-name: XSRF-TOKEN
+      header-name: X-XSRF-TOKEN
+app:
+  ai:
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:gpt-5.4-mini}
+  storage:
+    root: ${APP_STORAGE_ROOT:./storage}
+    max-file-size: ${APP_STORAGE_MAX_FILE_SIZE:10485760}
+  jwt:
+    secret-base64: ${JWT_SECRET_BASE64:}
+    issuer: ${JWT_ISSUER:relodoc}
+    access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:PT15M}
+    refresh-token-ttl: ${JWT_REFRESH_TOKEN_TTL:P7D}
+  demo:
+    enabled: ${DEMO_ENABLED:false}
+  security:
+    public-app-url: ${PUBLIC_APP_URL:}
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:${APP_BASE_URL:http://localhost:3000}}
+    cookie-secure: ${AUTH_COOKIE_SECURE:false}
+  bootstrap-admin:
+    enabled: ${BOOTSTRAP_ADMIN_ENABLED:false}
+    email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+    org.springframework.security: INFO
+
