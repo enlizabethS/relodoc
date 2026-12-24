@@ -2,9 +2,7 @@
 
 **Your relocation documents, organised and ready.**
 
-**Stage 13:** optional Telegram Mini App and private-chat assistant, added over the complete Stage 12 browser product. See [Telegram setup](docs/telegram-bot-setup.md), [Stage 13](docs/stage-13.md) and [Stage 12](docs/stage-12.md) for security boundaries, compatibility and verification.
-
-Relodoc brings relocation checklists, private document storage, expert feedback and expiry reminders into one workspace. It is a full-stack portfolio application built with Java 21 / Spring Boot and Next.js, with an explicit BFF security boundary and PostgreSQL-backed workflows.
+*Live* ('https://organic-waffle-66pprxvq69r3rr7j-3000.app.github.dev/')
 
 ## Why it exists
 
