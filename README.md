@@ -2,7 +2,7 @@
 
 **Your relocation documents, organised and ready.**
 
-*Live* ('https://organic-waffle-66pprxvq69r3rr7j-3000.app.github.dev/')
+🌐 [Live Demo](https://organic-waffle-66pprxvq69r3rr7j-3000.app.github.dev/)
 
 ## Why it exists
 
